@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Component-specific styles
+   ========================================================================== */
+
+/* Form Error States */
+.form__input--error,
+.form__textarea--error {
+  border-color: var(--danger-color);
+  background-color: #fff5f5;
+}
+
+.form__input--error:focus,
+.form__textarea--error:focus {
+  border-color: var(--danger-color);
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form__error {
+  color: var(--danger-color);
+  font-size: 0.875rem;
+  margin-top: var(--spacing-xs);
+  display: block;
+}
+
+/* Form Messages */
+.form__message {
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--spacing-lg);
+  border: 1px solid transparent;
+}
+
+.form__message--success {
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+  color: #155724;
+}
+
+.form__message--error {
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+  color: #721c24;
+}
+
+.form__message--info {
+  background-color: #cce7ff;
+  border-color: #b8daff;
+  color: #004085;
+}
+
+/* Form Loading State */
+.form--loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.form--loading .btn[type="submit"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Navigation Mobile Styles */
+@media (max-width: 767px) {
+  .nav__menu {
+    background-color: var(--white);
+    border-top: 1px solid #e9ecef;
+  }
+  
+  .nav__item {
+    margin: 0;
+  }
+  
+  .nav__link {
+    padding: var(--spacing-md);
+    border-radius: 0;
+    border-bottom: 1px solid #f8f9fa;
+  }
+  
+  .nav__link:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Button Loading State */
+.btn--loading {
+  position: relative;
+  color: transparent !important;
+  cursor: not-allowed;
+}
+
+.btn--loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -8px 0 0 -8px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: button-loading-spinner 1s ease infinite;
+}
+
+@keyframes button-loading-spinner {
+  from {
+    transform: rotate(0turn);
+  }
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility Animation Classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.slide-in-up {
+  animation: slideInUp 0.3s ease-out;
+}
+
+.slide-in-down {
+  animation: slideInDown 0.3s ease-out;
+}
+
+/* Focus Indicators */
+.focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .btn--primary {
+    border: 2px solid;
+  }
+  
+  .form__input,
+  .form__textarea {
+    border: 2px solid;
+  }
+  
+  .nav__link {
+    border: 1px solid transparent;
+  }
+  
+  .nav__link:hover,
+  .nav__link:focus {
+    border-color: var(--primary-color);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .nav,
+  .nav__toggle,
+  .btn,
+  .form {
+    display: none !important;
+  }
+  
+  .hero {
+    background: none !important;
+    color: black !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+  
+  p, blockquote {
+    page-break-inside: avoid;
+  }
+}
