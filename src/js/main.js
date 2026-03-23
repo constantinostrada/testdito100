@@ -6,6 +6,7 @@
 import { Navigation } from './modules/navigation.js';
 import { FormHandler } from './modules/forms.js';
 import { Utils } from './modules/utils.js';
+import { Counter } from './modules/counter.js';
 
 /**
  * Main Application Class
@@ -70,6 +71,9 @@ class App {
     
     // Initialize CTA button
     this.initializeCTAButton();
+    
+    // Initialize counter
+    this.initializeCounter();
   }
 
   /**
@@ -178,6 +182,28 @@ class App {
       console.log('Application hidden');
     } else {
       console.log('Application visible');
+    }
+  }
+  
+  /**
+   * Initialize the counter component
+   */
+  initializeCounter() {
+    const counterElement = document.getElementById('counter');
+    
+    if (counterElement) {
+      // Create a new counter instance with options
+      this.counter = new Counter('counter', {
+        initialValue: 0,
+        min: 0,
+        max: 10,
+        step: 1
+      });
+      
+      // Listen for counter change events
+      counterElement.addEventListener('counter:change', (e) => {
+        console.log('Counter value changed:', e.detail.value);
+      });
     }
   }
 
