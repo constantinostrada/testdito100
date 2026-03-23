@@ -6,6 +6,7 @@
 import { Navigation } from './modules/navigation.js';
 import { FormHandler } from './modules/forms.js';
 import { Utils } from './modules/utils.js';
+import { Counter } from './modules/counter.js';
 
 /**
  * Main Application Class
@@ -14,6 +15,7 @@ class App {
   constructor() {
     this.navigation = null;
     this.formHandler = null;
+    this.counter = null;
     this.isInitialized = false;
   }
 
@@ -65,11 +67,46 @@ class App {
     // Initialize form handler
     this.formHandler = new FormHandler();
     
+    // Initialize counter component
+    this.initializeCounter();
+    
     // Initialize smooth scrolling
     this.initializeSmoothScrolling();
     
     // Initialize CTA button
     this.initializeCTAButton();
+  }
+  
+  /**
+   * Initialize counter component
+   */
+  initializeCounter() {
+    const counterContainer = document.getElementById('counter-container');
+    const counterDisplay = document.getElementById('counter-display');
+    const resetButton = document.getElementById('counter-reset');
+    
+    if (counterContainer) {
+      // Initialize counter with options
+      this.counter = new Counter(counterContainer, {
+        initialValue: 0,
+        min: 0,
+        max: 10,
+        step: 1,
+        onChange: (value) => {
+          // Update the counter display
+          if (counterDisplay) {
+            counterDisplay.textContent = value;
+          }
+        }
+      });
+      
+      // Add reset button functionality
+      if (resetButton) {
+        resetButton.addEventListener('click', () => {
+          this.counter.reset();
+        });
+      }
+    }
   }
 
   /**
