@@ -2,6 +2,53 @@
    Component-specific styles
    ========================================================================== */
 
+/* Counter Component */
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.counter__display {
+  font-size: 3rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-color);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--border-radius);
+  background-color: var(--light-color);
+  min-width: 150px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+}
+
+.counter__controls {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.counter__btn {
+  min-width: 60px;
+}
+
+.counter__reset {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  border-color: var(--secondary-color);
+}
+
+.counter__reset:hover,
+.counter__reset:focus {
+  background-color: #5a6268;
+  border-color: #545b62;
+  color: var(--white);
+  text-decoration: none;
+}
+
 /* Form Error States */
 .form__input--error,
 .form__textarea--error {
