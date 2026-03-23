@@ -35,6 +35,9 @@
                         <a href="#home" class="nav__link nav__link--active">Home</a>
                     </li>
                     <li class="nav__item">
+                        <a href="#counter-section" class="nav__link">Counter</a>
+                    </li>
+                    <li class="nav__item">
                         <a href="#about" class="nav__link">About</a>
                     </li>
                     <li class="nav__item">
@@ -58,6 +61,23 @@
                     <h2 class="hero__title">Welcome to testdito100</h2>
                     <p class="hero__subtitle">A modern HTML/CSS/JavaScript project</p>
                     <button class="btn btn--primary" id="cta-button">Get Started</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" id="counter-section">
+            <div class="container">
+                <h2 class="section__title">Counter</h2>
+                <p class="section__content">
+                    A simple counter component that allows incrementing and decrementing a value.
+                    Try it out below!
+                </p>
+                <div id="counter-container" class="slide-in-up"></div>
+                <div class="counter-value-display text-center">
+                    Current value: <strong id="counter-display">0</strong>
+                </div>
+                <div class="counter-controls text-center">
+                    <button id="counter-reset" class="btn btn--primary" style="margin-top: var(--spacing-md);">Reset Counter</button>
                 </div>
             </div>
         </section>

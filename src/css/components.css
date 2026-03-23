@@ -1,6 +1,84 @@
 /* ==========================================================================
    Component-specific styles
    ========================================================================== */
+   
+/* Counter Component */
+.counter {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+}
+
+.counter__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  border: 1px solid #e9ecef;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md);
+  box-shadow: var(--box-shadow);
+  background-color: var(--white);
+}
+
+.counter__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--white);
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.counter__btn:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.counter__btn:disabled {
+  background-color: var(--secondary-color);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.counter__value {
+  min-width: 60px;
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  color: var(--dark-color);
+}
+
+/* Focus styles for better accessibility */
+.counter__btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+@media (max-width: 576px) {
+  .counter__wrapper {
+    padding: var(--spacing-sm);
+  }
+  
+  .counter__btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.25rem;
+  }
+  
+  .counter__value {
+    min-width: 50px;
+    font-size: 1.1rem;
+  }
+}
 
 /* Form Error States */
 .form__input--error,
