@@ -2,6 +2,67 @@
    Component-specific styles
    ========================================================================== */
 
+/* Counter Component */
+.counter {
+  max-width: 300px;
+  margin: var(--spacing-xl) auto 0;
+  text-align: center;
+  padding: var(--spacing-lg);
+  background-color: var(--light-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+.counter__title {
+  margin-bottom: var(--spacing-md);
+  font-size: 1.5rem;
+}
+
+.counter__value {
+  font-size: 3rem;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-md);
+  color: var(--primary-color);
+  transition: var(--transition-fast);
+}
+
+.counter__controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+
+.counter__btn {
+  min-width: 60px;
+}
+
+.counter__btn--decrement {
+  background-color: var(--danger-color);
+  border-color: var(--danger-color);
+  color: var(--white);
+}
+
+.counter__btn--decrement:hover,
+.counter__btn--decrement:focus {
+  background-color: #c82333;
+  border-color: #bd2130;
+}
+
+.counter__btn--increment,
+.counter__btn--increment-30 {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+  color: var(--white);
+}
+
+.counter__btn--increment:hover,
+.counter__btn--increment:focus,
+.counter__btn--increment-30:hover,
+.counter__btn--increment-30:focus {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
 /* Form Error States */
 .form__input--error,
 .form__textarea--error {
