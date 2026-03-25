@@ -38,6 +38,9 @@
                         <a href="#about" class="nav__link">About</a>
                     </li>
                     <li class="nav__item">
+                        <a href="#counter" class="nav__link">Counter</a>
+                    </li>
+                    <li class="nav__item">
                         <a href="#contact" class="nav__link">Contact</a>
                     </li>
                 </ul>
@@ -72,6 +75,21 @@
             </div>
         </section>
         
+        <section class="section" id="counter">
+            <div class="container">
+                <h2 class="section__title">Multiply Counter</h2>
+                <p class="section__content">Each increment multiplies the value by 10. Each decrement divides by 10.</p>
+                <div class="counter">
+                    <div class="counter__display" id="counter-display" aria-live="polite" aria-label="Counter value">1</div>
+                    <div class="counter__controls">
+                        <button class="btn btn--secondary counter__btn" id="counter-decrement" aria-label="Divide by 10">÷ 10</button>
+                        <button class="btn btn--primary counter__btn" id="counter-increment" aria-label="Multiply by 10">× 10</button>
+                    </div>
+                    <button class="btn btn--outline counter__reset" id="counter-reset" aria-label="Reset counter">Reset</button>
+                </div>
+            </div>
+        </section>
+
         <section class="section" id="contact">
             <div class="container">
                 <h2 class="section__title">Contact</h2>
