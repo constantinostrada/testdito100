@@ -9,7 +9,7 @@ export class Navigation {
     this.navMenu = document.getElementById('nav-menu');
     this.navLinks = document.querySelectorAll('.nav__link');
     this.isMenuOpen = false;
-    
+
     this.init();
   }
 
@@ -42,14 +42,14 @@ export class Navigation {
     });
 
     // Close menu when clicking outside (mobile)
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', e => {
       if (this.isMenuOpen && !e.target.closest('.nav')) {
         this.closeMobileMenu();
       }
     });
 
     // Handle escape key
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && this.isMenuOpen) {
         this.closeMobileMenu();
       }
@@ -111,7 +111,10 @@ export class Navigation {
       const sectionTop = section.offsetTop;
       const sectionHeight = section.offsetHeight;
 
-      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+      if (
+        scrollPosition >= sectionTop &&
+        scrollPosition < sectionTop + sectionHeight
+      ) {
         currentSection = section.getAttribute('id');
       }
     });
@@ -119,7 +122,7 @@ export class Navigation {
     // Update active link
     this.navLinks.forEach(link => {
       link.classList.remove('nav__link--active');
-      
+
       const href = link.getAttribute('href');
       if (href === `#${currentSection}`) {
         link.classList.add('nav__link--active');
@@ -143,7 +146,7 @@ export class Navigation {
     if (section) {
       const headerHeight = document.querySelector('.header')?.offsetHeight || 0;
       const targetPosition = section.offsetTop - headerHeight - 20;
-      
+
       window.scrollTo({
         top: targetPosition,
         behavior: 'smooth'

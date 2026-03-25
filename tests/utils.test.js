@@ -106,7 +106,8 @@ describe('Utils', () => {
 
   describe('truncate', () => {
     test('should truncate string', () => {
-      const longString = 'This is a very long string that needs to be truncated';
+      const longString =
+        'This is a very long string that needs to be truncated';
       expect(Utils.truncate(longString, 20)).toBe('This is a very lo...');
     });
 
@@ -123,7 +124,7 @@ describe('Utils', () => {
       expect(Utils.isEmpty('')).toBe(true);
       expect(Utils.isEmpty([])).toBe(true);
       expect(Utils.isEmpty({})).toBe(true);
-      
+
       expect(Utils.isEmpty('hello')).toBe(false);
       expect(Utils.isEmpty([1, 2, 3])).toBe(false);
       expect(Utils.isEmpty({ a: 1 })).toBe(false);
@@ -159,14 +160,17 @@ describe('Utils', () => {
 
     test('should set and get from localStorage', () => {
       const testData = { test: 'data' };
-      
+
       localStorage.setItem.mockReturnValue(undefined);
       localStorage.getItem.mockReturnValue(JSON.stringify(testData));
 
       Utils.storage.set('testKey', testData);
       const result = Utils.storage.get('testKey');
 
-      expect(localStorage.setItem).toHaveBeenCalledWith('testKey', JSON.stringify(testData));
+      expect(localStorage.setItem).toHaveBeenCalledWith(
+        'testKey',
+        JSON.stringify(testData)
+      );
       expect(localStorage.getItem).toHaveBeenCalledWith('testKey');
       expect(result).toEqual(testData);
     });

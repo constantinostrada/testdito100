@@ -41,8 +41,10 @@ export class Utils {
    */
   static isInViewport(element, threshold = 0) {
     const rect = element.getBoundingClientRect();
-    const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-    const windowWidth = window.innerWidth || document.documentElement.clientWidth;
+    const windowHeight =
+      window.innerHeight || document.documentElement.clientHeight;
+    const windowWidth =
+      window.innerWidth || document.documentElement.clientWidth;
 
     return (
       rect.top >= -threshold &&
@@ -59,11 +61,11 @@ export class Utils {
     if (!(element instanceof Element)) {
       element = document.querySelector(element);
     }
-    
+
     if (!element) return;
 
     const targetPosition = element.offsetTop - offset;
-    
+
     window.scrollTo({
       top: targetPosition,
       behavior: behavior
@@ -76,13 +78,13 @@ export class Utils {
   static getOffset(element) {
     let offsetTop = 0;
     let offsetLeft = 0;
-    
+
     while (element) {
       offsetTop += element.offsetTop;
       offsetLeft += element.offsetLeft;
       element = element.offsetParent;
     }
-    
+
     return { top: offsetTop, left: offsetLeft };
   }
 
@@ -95,9 +97,11 @@ export class Utils {
       month: 'long',
       day: 'numeric'
     };
-    
+
     const finalOptions = { ...defaultOptions, ...options };
-    return new Intl.DateTimeFormat('en-US', finalOptions).format(new Date(date));
+    return new Intl.DateTimeFormat('en-US', finalOptions).format(
+      new Date(date)
+    );
   }
 
   /**
@@ -159,7 +163,7 @@ export class Utils {
   static camelCase(str) {
     return str
       .replace(/[-_\s]+(.)?/g, (_, c) => (c ? c.toUpperCase() : ''))
-      .replace(/^[A-Z]/, (c) => c.toLowerCase());
+      .replace(/^[A-Z]/, c => c.toLowerCase());
   }
 
   /**
@@ -222,13 +226,13 @@ export class Utils {
   static getBrowserInfo() {
     const ua = navigator.userAgent;
     let browser = 'Unknown';
-    
+
     if (ua.includes('Chrome')) browser = 'Chrome';
     else if (ua.includes('Firefox')) browser = 'Firefox';
     else if (ua.includes('Safari')) browser = 'Safari';
     else if (ua.includes('Edge')) browser = 'Edge';
     else if (ua.includes('Opera')) browser = 'Opera';
-    
+
     return {
       browser,
       userAgent: ua,
@@ -300,7 +304,8 @@ export class Utils {
       for (let i = 0; i < ca.length; i++) {
         let c = ca[i];
         while (c.charAt(0) === ' ') c = c.substring(1, c.length);
-        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+        if (c.indexOf(nameEQ) === 0)
+          return c.substring(nameEQ.length, c.length);
       }
       return null;
     },

@@ -2,6 +2,166 @@
    Component-specific styles
    ========================================================================== */
 
+/* Counter Component */
+.counter {
+  max-width: 400px;
+  margin: var(--spacing-xl) auto;
+  text-align: center;
+}
+
+.counter__display {
+  font-size: 4rem;
+  font-weight: var(--font-weight-bold);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  background-color: var(--light-color);
+  border-radius: var(--border-radius);
+  border: 2px solid #e9ecef;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-base);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.counter__display--positive {
+  color: var(--success-color);
+  border-color: var(--success-color);
+  background-color: #d4edda;
+}
+
+.counter__display--negative {
+  color: var(--danger-color);
+  border-color: var(--danger-color);
+  background-color: #f8d7da;
+}
+
+.counter__display--zero {
+  color: var(--secondary-color);
+}
+
+.counter__display--animate {
+  animation: counterPulse 0.3s ease-in-out;
+}
+
+@keyframes counterPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.counter__controls {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.btn--counter {
+  min-width: 80px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-semibold);
+  transition: var(--transition-base);
+}
+
+.counter__btn--increment {
+  background-color: var(--success-color);
+  color: var(--white);
+  border-color: var(--success-color);
+}
+
+.counter__btn--increment:hover,
+.counter__btn--increment:focus {
+  background-color: #218838;
+  border-color: #1e7e34;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: var(--box-shadow-lg);
+}
+
+.counter__btn--decrement {
+  background-color: var(--danger-color);
+  color: var(--white);
+  border-color: var(--danger-color);
+}
+
+.counter__btn--decrement:hover,
+.counter__btn--decrement:focus {
+  background-color: #c82333;
+  border-color: #bd2130;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: var(--box-shadow-lg);
+}
+
+.counter__btn--reset {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  border-color: var(--secondary-color);
+}
+
+.counter__btn--reset:hover,
+.counter__btn--reset:focus {
+  background-color: #5a6268;
+  border-color: #545b62;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: var(--box-shadow-lg);
+}
+
+.counter__btn--increment span,
+.counter__btn--decrement span {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.counter__hint {
+  color: var(--secondary-color);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Responsive Counter Styles */
+@media (max-width: 575px) {
+  .counter {
+    max-width: 100%;
+  }
+
+  .counter__display {
+    font-size: 3rem;
+    padding: var(--spacing-lg);
+    min-height: 100px;
+  }
+
+  .counter__controls {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .btn--counter {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .counter__hint {
+    font-size: 0.85rem;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+  .counter__display {
+    font-size: 3.5rem;
+  }
+}
+
 /* Form Error States */
 .form__input--error,
 .form__textarea--error {
@@ -54,7 +214,7 @@
   pointer-events: none;
 }
 
-.form--loading .btn[type="submit"] {
+.form--loading .btn[type='submit'] {
   cursor: not-allowed;
   opacity: 0.6;
 }
@@ -65,17 +225,17 @@
     background-color: var(--white);
     border-top: 1px solid #e9ecef;
   }
-  
+
   .nav__item {
     margin: 0;
   }
-  
+
   .nav__link {
     padding: var(--spacing-md);
     border-radius: 0;
     border-bottom: 1px solid #f8f9fa;
   }
-  
+
   .nav__link:last-child {
     border-bottom: none;
   }
@@ -167,16 +327,16 @@
   .btn--primary {
     border: 2px solid;
   }
-  
+
   .form__input,
   .form__textarea {
     border: 2px solid;
   }
-  
+
   .nav__link {
     border: 1px solid transparent;
   }
-  
+
   .nav__link:hover,
   .nav__link:focus {
     border-color: var(--primary-color);
@@ -203,22 +363,28 @@
   .form {
     display: none !important;
   }
-  
+
   .hero {
     background: none !important;
     color: black !important;
   }
-  
+
   body {
     font-size: 12pt;
     line-height: 1.4;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     page-break-after: avoid;
   }
-  
-  p, blockquote {
+
+  p,
+  blockquote {
     page-break-inside: avoid;
   }
 }

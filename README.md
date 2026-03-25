@@ -57,6 +57,7 @@ testdito100/
 ### Installation
 
 1. **Install dependencies:**
+
    ```bash
    npm install
    ```
@@ -70,17 +71,20 @@ testdito100/
 ## 📝 Available Scripts
 
 ### Development
+
 - `npm run dev` - Start development server with live reload
 - `npm run lint` - Run ESLint to check code quality
 - `npm run lint:fix` - Fix ESLint issues automatically
 - `npm run format` - Format code with Prettier
 
 ### Testing
+
 - `npm test` - Run Jest tests
 - `npm run test:watch` - Run tests in watch mode
 - `npm run test:coverage` - Run tests with coverage report
 
 ### Build
+
 - `npm run build` - Build project for production
 - `npm run build:css` - Build and optimize CSS
 - `npm run build:js` - Build and bundle JavaScript
@@ -96,6 +100,7 @@ The project uses modern build tools to optimize code for production:
 - **Terser** for JavaScript minification
 
 Build output goes to the `dist/` directory:
+
 - `dist/css/main.min.css` - Minified and prefixed CSS
 - `dist/js/main.min.js` - Bundled and minified JavaScript
 
@@ -112,6 +117,7 @@ The project uses a scalable CSS architecture with:
 ### CSS Custom Properties
 
 Key CSS variables are defined in `:root`:
+
 - Color palette (`--primary-color`, `--secondary-color`, etc.)
 - Typography scale (`--font-size-*`, `--font-weight-*`)
 - Spacing system (`--spacing-*`)
@@ -162,6 +168,7 @@ The project includes a comprehensive testing setup:
 - **Mock utilities** for localStorage, fetch, etc.
 
 Run tests with:
+
 ```bash
 npm test
 ```
@@ -169,20 +176,25 @@ npm test
 ## 🔧 Configuration
 
 ### ESLint
+
 JavaScript linting with modern ES6+ rules and best practices.
 
 ### Prettier
+
 Code formatting with consistent style rules.
 
 ### PostCSS
+
 CSS processing with autoprefixer for cross-browser compatibility.
 
 ### Babel
+
 JavaScript transpilation for older browser support.
 
 ## 🚀 Deployment
 
 1. **Build the project:**
+
    ```bash
    npm run build
    ```
@@ -194,6 +206,7 @@ JavaScript transpilation for older browser support.
 ### Static Hosting
 
 Perfect for deployment on:
+
 - Netlify
 - Vercel
 - GitHub Pages
@@ -215,6 +228,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🆘 Support
 
 If you have any questions or need help, please:
+
 1. Check the documentation
 2. Search existing issues
 3. Create a new issue with details
