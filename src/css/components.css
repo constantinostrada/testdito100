@@ -2,6 +2,90 @@
    Component-specific styles
    ========================================================================== */
 
+/* Multiply Counter */
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.counter__display {
+  font-size: 4rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-color);
+  min-width: 200px;
+  text-align: center;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  background-color: var(--light-color);
+  border: 2px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  transition: var(--transition-base);
+  line-height: 1;
+}
+
+.counter__controls {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.counter__btn {
+  font-size: 1.125rem;
+  min-width: 90px;
+}
+
+.counter__reset {
+  font-size: 0.9rem;
+  background-color: transparent;
+  color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+.counter__reset:hover,
+.counter__reset:focus {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* Secondary button variant */
+.btn--secondary {
+  color: var(--white);
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus {
+  color: var(--white);
+  background-color: #5a6268;
+  border-color: #545b62;
+  text-decoration: none;
+}
+
+/* Outline button variant */
+.btn--outline {
+  color: var(--secondary-color);
+  background-color: transparent;
+  border-color: var(--secondary-color);
+}
+
+.btn--outline:hover,
+.btn--outline:focus {
+  color: var(--white);
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+  text-decoration: none;
+}
+
+@media (max-width: 575px) {
+  .counter__display {
+    font-size: 3rem;
+    min-width: 160px;
+  }
+}
+
 /* Form Error States */
 .form__input--error,
 .form__textarea--error {

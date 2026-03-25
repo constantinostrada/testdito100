@@ -6,6 +6,7 @@
 import { Navigation } from './modules/navigation.js';
 import { FormHandler } from './modules/forms.js';
 import { Utils } from './modules/utils.js';
+import { MultiplyCounter } from './modules/multiplyCounter.js';
 
 /**
  * Main Application Class
@@ -14,6 +15,7 @@ class App {
   constructor() {
     this.navigation = null;
     this.formHandler = null;
+    this.counter = null;
     this.isInitialized = false;
   }
 
@@ -64,6 +66,9 @@ class App {
     
     // Initialize form handler
     this.formHandler = new FormHandler();
+
+    // Initialize multiply counter
+    this.initializeCounter();
     
     // Initialize smooth scrolling
     this.initializeSmoothScrolling();
@@ -115,6 +120,21 @@ class App {
         }
       });
     });
+  }
+
+  /**
+   * Initialize multiply counter
+   */
+  initializeCounter() {
+    const displayEl = document.getElementById('counter-display');
+    const incrementEl = document.getElementById('counter-increment');
+    const decrementEl = document.getElementById('counter-decrement');
+    const resetEl = document.getElementById('counter-reset');
+
+    if (!displayEl || !incrementEl || !decrementEl) return;
+
+    this.counter = new MultiplyCounter();
+    this.counter.bindDOM({ displayEl, incrementEl, decrementEl, resetEl });
   }
 
   /**
