@@ -1,4 +1,4 @@
-import { babel } from '@rollup/plugin-babel';
+import babel from 'rollup-plugin-babel';
 import { terser } from 'rollup-plugin-terser';
 
 export default {
@@ -6,20 +6,14 @@ export default {
   output: {
     file: 'dist/js/main.min.js',
     format: 'iife',
+    name: 'testdito100App',
     sourcemap: true
   },
   plugins: [
     babel({
-      babelHelpers: 'bundled',
       exclude: 'node_modules/**',
-      presets: [
-        ['@babel/preset-env', {
-          targets: {
-            browsers: ['> 1%', 'last 2 versions', 'not dead']
-          }
-        }]
-      ]
-    }),
-    terser()
+      configFile: './babel.config.cjs'
+    })
+    // terser(), // Commented out due to compatibility issue with ES modules
   ]
 };

@@ -1,11 +1,7 @@
-module.exports = {
-  plugins: [
-    require('autoprefixer')({
-      overrideBrowserslist: [
-        '> 1%',
-        'last 2 versions',
-        'not dead'
-      ]
-    })
-  ]
+export default {
+  plugins: {
+    autoprefixer: {
+      overrideBrowserslist: ['> 1%', 'last 2 versions', 'not dead']
+    }
+  }
 };
