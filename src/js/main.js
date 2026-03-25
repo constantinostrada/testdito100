@@ -23,19 +23,19 @@ class App {
   async init() {
     try {
       console.log('Initializing testdito100 application...');
-      
+
       // Wait for DOM to be fully loaded
       await this.waitForDOM();
-      
+
       // Initialize modules
       this.initializeModules();
-      
+
       // Set up event listeners
       this.setupEventListeners();
-      
+
       // Mark as initialized
       this.isInitialized = true;
-      
+
       console.log('Application initialized successfully!');
     } catch (error) {
       console.error('Failed to initialize application:', error);
@@ -46,7 +46,7 @@ class App {
    * Wait for DOM to be ready
    */
   waitForDOM() {
-    return new Promise((resolve) => {
+    return new Promise(resolve => {
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', resolve);
       } else {
@@ -61,15 +61,18 @@ class App {
   initializeModules() {
     // Initialize navigation
     this.navigation = new Navigation();
-    
+
     // Initialize form handler
     this.formHandler = new FormHandler();
-    
+
     // Initialize smooth scrolling
     this.initializeSmoothScrolling();
-    
+
     // Initialize CTA button
     this.initializeCTAButton();
+
+    // Initialize Hello button
+    this.initializeHelloButton();
   }
 
   /**
@@ -77,14 +80,20 @@ class App {
    */
   setupEventListeners() {
     // Handle window resize
-    window.addEventListener('resize', Utils.debounce(() => {
-      this.handleResize();
-    }, 250));
+    window.addEventListener(
+      'resize',
+      Utils.debounce(() => {
+        this.handleResize();
+      }, 250)
+    );
 
     // Handle scroll events
-    window.addEventListener('scroll', Utils.throttle(() => {
-      this.handleScroll();
-    }, 16));
+    window.addEventListener(
+      'scroll',
+      Utils.throttle(() => {
+        this.handleScroll();
+      }, 16)
+    );
 
     // Handle visibility change
     document.addEventListener('visibilitychange', () => {
@@ -97,17 +106,18 @@ class App {
    */
   initializeSmoothScrolling() {
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
-    
+
     anchorLinks.forEach(link => {
-      link.addEventListener('click', (e) => {
+      link.addEventListener('click', e => {
         e.preventDefault();
         const targetId = link.getAttribute('href').substring(1);
         const targetElement = document.getElementById(targetId);
-        
+
         if (targetElement) {
-          const headerHeight = document.querySelector('.header')?.offsetHeight || 0;
+          const headerHeight =
+            document.querySelector('.header')?.offsetHeight || 0;
           const targetPosition = targetElement.offsetTop - headerHeight - 20;
-          
+
           window.scrollTo({
             top: targetPosition,
             behavior: 'smooth'
@@ -122,7 +132,7 @@ class App {
    */
   initializeCTAButton() {
     const ctaButton = document.getElementById('cta-button');
-    
+
     if (ctaButton) {
       ctaButton.addEventListener('click', () => {
         this.handleCTAClick();
@@ -139,15 +149,35 @@ class App {
     if (aboutSection) {
       const headerHeight = document.querySelector('.header')?.offsetHeight || 0;
       const targetPosition = aboutSection.offsetTop - headerHeight - 20;
-      
+
       window.scrollTo({
         top: targetPosition,
         behavior: 'smooth'
       });
     }
-    
+
     // Track CTA click (you can integrate analytics here)
     console.log('CTA button clicked');
+  }
+
+  /**
+   * Initialize Hello button functionality
+   */
+  initializeHelloButton() {
+    const helloButton = document.getElementById('hello-button');
+
+    if (helloButton) {
+      helloButton.addEventListener('click', () => {
+        this.handleHelloClick();
+      });
+    }
+  }
+
+  /**
+   * Handle Hello button click
+   */
+  handleHelloClick() {
+    alert('hello');
   }
 
   /**

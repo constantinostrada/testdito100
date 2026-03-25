@@ -13,11 +13,14 @@ export default {
       babelHelpers: 'bundled',
       exclude: 'node_modules/**',
       presets: [
-        ['@babel/preset-env', {
-          targets: {
-            browsers: ['> 1%', 'last 2 versions', 'not dead']
+        [
+          '@babel/preset-env',
+          {
+            targets: {
+              browsers: ['> 1%', 'last 2 versions', 'not dead']
+            }
           }
-        }]
+        ]
       ]
     }),
     terser()
