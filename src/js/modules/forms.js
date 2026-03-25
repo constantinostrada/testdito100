@@ -23,7 +23,7 @@ export class FormHandler {
    */
   setupEventListeners() {
     this.forms.forEach(form => {
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', e => {
         this.handleFormSubmit(e, form);
       });
 
@@ -58,7 +58,7 @@ export class FormHandler {
 
     // Get form data
     const formData = this.getFormData(form);
-    
+
     // Show loading state
     this.setFormLoading(form, true);
 
@@ -73,7 +73,11 @@ export class FormHandler {
       }
     } catch (error) {
       console.error('Form submission error:', error);
-      this.showFormMessage(form, 'Something went wrong. Please try again.', 'error');
+      this.showFormMessage(
+        form,
+        'Something went wrong. Please try again.',
+        'error'
+      );
     } finally {
       this.setFormLoading(form, false);
     }
@@ -85,17 +89,21 @@ export class FormHandler {
   async handleContactForm(formData, form) {
     // Simulate API call
     await Utils.delay(1000);
-    
+
     console.log('Contact form data:', formData);
-    
+
     // In a real application, you would send this data to your server
     // const response = await fetch('/api/contact', {
     //   method: 'POST',
     //   headers: { 'Content-Type': 'application/json' },
     //   body: JSON.stringify(formData)
     // });
-    
-    this.showFormMessage(form, 'Thank you for your message! We\'ll get back to you soon.', 'success');
+
+    this.showFormMessage(
+      form,
+      "Thank you for your message! We'll get back to you soon.",
+      'success'
+    );
     this.resetForm(form);
   }
 
@@ -105,9 +113,9 @@ export class FormHandler {
   async handleGenericForm(formData, form) {
     // Simulate API call
     await Utils.delay(1000);
-    
+
     console.log('Form data:', formData);
-    
+
     this.showFormMessage(form, 'Form submitted successfully!', 'success');
     this.resetForm(form);
   }
@@ -118,13 +126,13 @@ export class FormHandler {
   validateForm(form) {
     let isValid = true;
     const inputs = form.querySelectorAll('input, textarea, select');
-    
+
     inputs.forEach(input => {
       if (!this.validateField(input)) {
         isValid = false;
       }
     });
-    
+
     return isValid;
   }
 
@@ -174,7 +182,7 @@ export class FormHandler {
   showFieldError(field, message) {
     field.classList.add('form__input--error');
     field.setAttribute('aria-invalid', 'true');
-    
+
     // Create or update error message
     let errorElement = field.parentNode.querySelector('.form__error');
     if (!errorElement) {
@@ -183,7 +191,7 @@ export class FormHandler {
       errorElement.setAttribute('role', 'alert');
       field.parentNode.appendChild(errorElement);
     }
-    
+
     errorElement.textContent = message;
   }
 
@@ -193,7 +201,7 @@ export class FormHandler {
   clearFieldError(field) {
     field.classList.remove('form__input--error');
     field.setAttribute('aria-invalid', 'false');
-    
+
     const errorElement = field.parentNode.querySelector('.form__error');
     if (errorElement) {
       errorElement.remove();
@@ -242,7 +250,8 @@ export class FormHandler {
       form.classList.add('form--loading');
     } else {
       submitButton.disabled = false;
-      submitButton.textContent = submitButton.getAttribute('data-original-text') || 'Submit';
+      submitButton.textContent =
+        submitButton.getAttribute('data-original-text') || 'Submit';
       form.classList.remove('form--loading');
     }
   }
@@ -252,7 +261,7 @@ export class FormHandler {
    */
   resetForm(form) {
     form.reset();
-    
+
     // Clear all errors
     const inputs = form.querySelectorAll('input, textarea, select');
     inputs.forEach(input => {
@@ -266,11 +275,11 @@ export class FormHandler {
   getFormData(form) {
     const formData = new FormData(form);
     const data = {};
-    
+
     for (const [key, value] of formData.entries()) {
       data[key] = value;
     }
-    
+
     return data;
   }
 
