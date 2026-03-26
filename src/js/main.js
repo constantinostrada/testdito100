@@ -6,6 +6,7 @@
 import { Navigation } from './modules/navigation.js';
 import { FormHandler } from './modules/forms.js';
 import { Utils } from './modules/utils.js';
+import { Expenses } from './modules/expenses.js';
 
 /**
  * Main Application Class
@@ -64,6 +65,7 @@ class App {
     
     // Initialize form handler
     this.formHandler = new FormHandler();
+    this.expenses = new Expenses();
     
     // Initialize smooth scrolling
     this.initializeSmoothScrolling();
@@ -200,6 +202,8 @@ class App {
 }
 
 // Initialize application when the script loads
+    this.expenses.addExpense(50); // Example to add an expense
+    console.log('Total Expenses: ', this.expenses.calculateTotal());
 const app = new App();
 app.init();
 
