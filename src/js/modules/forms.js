@@ -4,10 +4,12 @@
  */
 
 import { Utils } from './utils.js';
+import { ExpenseHandler } from './expenses.js';
 
 export class FormHandler {
   constructor() {
     this.forms = document.querySelectorAll('form');
+    this.expenseHandler = new ExpenseHandler();
     this.init();
   }
 
@@ -64,12 +66,10 @@ export class FormHandler {
 
     try {
       // Handle different forms
-      switch (formId) {
-        case 'contact-form':
-          await this.handleContactForm(formData, form);
-          break;
-        default:
-          await this.handleGenericForm(formData, form);
+      if (formId === 'expense-form') {
+        await this.expenseHandler.handleSubmit({ preventDefault: () => {} });
+      } else {
+        await this.handleGenericForm(formData, form);
       }
     } catch (error) {
       console.error('Form submission error:', error);
@@ -77,39 +77,6 @@ export class FormHandler {
     } finally {
       this.setFormLoading(form, false);
     }
-  }
-
-  /**
-   * Handle contact form submission
-   */
-  async handleContactForm(formData, form) {
-    // Simulate API call
-    await Utils.delay(1000);
-    
-    console.log('Contact form data:', formData);
-    
-    // In a real application, you would send this data to your server
-    // const response = await fetch('/api/contact', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify(formData)
-    // });
-    
-    this.showFormMessage(form, 'Thank you for your message! We\'ll get back to you soon.', 'success');
-    this.resetForm(form);
-  }
-
-  /**
-   * Handle generic form submission
-   */
-  async handleGenericForm(formData, form) {
-    // Simulate API call
-    await Utils.delay(1000);
-    
-    console.log('Form data:', formData);
-    
-    this.showFormMessage(form, 'Form submitted successfully!', 'success');
-    this.resetForm(form);
   }
 
   /**
