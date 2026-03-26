@@ -68,6 +68,9 @@ export class FormHandler {
         case 'contact-form':
           await this.handleContactForm(formData, form);
           break;
+        case 'expense-form':
+          await this.handleExpenseForm(formData, form);
+          break;
         default:
           await this.handleGenericForm(formData, form);
       }
@@ -109,6 +112,39 @@ export class FormHandler {
     console.log('Form data:', formData);
     
     this.showFormMessage(form, 'Form submitted successfully!', 'success');
+    this.resetForm(form);
+  }
+
+  /**
+   * Handle expense form submission
+   */
+  async handleExpenseForm(formData, form) {
+    // Input validation
+    const title = formData.title.trim();
+    const amount = parseFloat(formData.amount);
+
+    // Validate title
+    if (title.length < 2 || title.length > 100) {
+      this.showFormMessage(form, 'Expense title must be between 2 and 100 characters.', 'error');
+      return;
+    }
+
+    // Validate amount
+    if (isNaN(amount) || amount <= 0) {
+      this.showFormMessage(form, 'Please enter a valid amount greater than zero.', 'error');
+      return;
+    }
+
+    // Simulate API call
+    await Utils.delay(1000);
+    
+    // In a real application, you would send this data to your server
+    console.log('Expense data:', {
+      title: title,
+      amount: amount.toFixed(2)
+    });
+    
+    this.showFormMessage(form, 'Expense added successfully!', 'success');
     this.resetForm(form);
   }
 
@@ -157,6 +193,23 @@ export class FormHandler {
       if (value.length < minLength) {
         isValid = false;
         errorMessage = `Must be at least ${minLength} characters long.`;
+      }
+    }
+    // Number validation
+    else if (type === 'number' && value) {
+      const numberValue = parseFloat(value);
+      const min = field.getAttribute('min') ? parseFloat(field.getAttribute('min')) : null;
+      const max = field.getAttribute('max') ? parseFloat(field.getAttribute('max')) : null;
+      
+      if (isNaN(numberValue)) {
+        isValid = false;
+        errorMessage = 'Please enter a valid number.';
+      } else if (min !== null && numberValue < min) {
+        isValid = false;
+        errorMessage = `Minimum value is ${min}.`;
+      } else if (max !== null && numberValue > max) {
+        isValid = false;
+        errorMessage = `Maximum value is ${max}.`;
       }
     }
 
