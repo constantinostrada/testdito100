@@ -5,6 +5,8 @@
 
 import { Utils } from './utils.js';
 
+import LocalStorageManager from './localStorage.js';
+
 export class FormHandler {
   constructor() {
     this.forms = document.querySelectorAll('form');
@@ -25,6 +27,7 @@ export class FormHandler {
     this.forms.forEach(form => {
       form.addEventListener('submit', (e) => {
         this.handleFormSubmit(e, form);
+        this.saveExpensesToLocalStorage();
       });
 
       // Real-time validation
@@ -83,6 +86,11 @@ export class FormHandler {
    * Handle contact form submission
    */
   async handleContactForm(formData, form) {
+    const expenses = LocalStorageManager.loadExpenses();
+    console.log("Loaded expenses:", expenses);
+    // Send expenses to server if needed
+
+    this.loadExpensesFromLocalStorage();
     // Simulate API call
     await Utils.delay(1000);
     
@@ -96,6 +104,7 @@ export class FormHandler {
     // });
     
     this.showFormMessage(form, 'Thank you for your message! We\'ll get back to you soon.', 'success');
+    localStorage.setItem('expenses', JSON.stringify([]));
     this.resetForm(form);
   }
 
