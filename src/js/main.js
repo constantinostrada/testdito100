@@ -6,6 +6,7 @@
 import { Navigation } from './modules/navigation.js';
 import { FormHandler } from './modules/forms.js';
 import { Utils } from './modules/utils.js';
+import { Expenses } from './modules/expenses.js';
 
 /**
  * Main Application Class
@@ -67,8 +68,11 @@ class App {
     
     // Initialize smooth scrolling
     this.initializeSmoothScrolling();
+    this.initializeExpenses();
     
     // Initialize CTA button
+    this.expenses = new Expenses();
+    this.expenses.renderExpenses();
     this.initializeCTAButton();
   }
 
