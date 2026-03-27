@@ -70,6 +70,9 @@ class App {
     
     // Initialize CTA button
     this.initializeCTAButton();
+
+    // Initialize multiply button
+    this.initializeMultiplyButton();
   }
 
   /**
@@ -130,6 +133,16 @@ class App {
     }
   }
 
+  initializeMultiplyButton() {
+    const multiplyButton = document.getElementById('multiply-button');
+
+    if (multiplyButton) {
+      multiplyButton.addEventListener('click', () => {
+        this.handleMultiplyClick();
+      });
+    }
+  }
+
   /**
    * Handle CTA button click
    */
@@ -148,6 +161,21 @@ class App {
     
     // Track CTA click (you can integrate analytics here)
     console.log('CTA button clicked');
+  }
+
+  handleMultiplyClick() {
+    // Find input or element to multiply if present (for demo, just logging multiply action)
+    console.log('Multiply by 100 button clicked');
+
+    // Example: Multiply a number displayed in an element with id 'number-display'
+    const numberDisplay = document.getElementById('number-display');
+    if (numberDisplay) {
+      const currentValue = parseFloat(numberDisplay.textContent);
+      if (!isNaN(currentValue)) {
+        const newValue = currentValue * 100;
+        numberDisplay.textContent = newValue;
+      }
+    }
   }
 
   /**
