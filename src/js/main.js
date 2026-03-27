@@ -128,6 +128,13 @@ class App {
         this.handleCTAClick();
       });
     }
+
+    const multiplyButton = document.getElementById('multiply-button');
+    if (multiplyButton) {
+      multiplyButton.addEventListener('click', () => {
+        this.handleMultiplyClick();
+      });
+    }
   }
 
   /**
@@ -148,6 +155,25 @@ class App {
     
     // Track CTA click (you can integrate analytics here)
     console.log('CTA button clicked');
+  }
+
+  /**
+   * Handle multiply button click
+   */
+  handleMultiplyClick() {
+    // This is a demonstration click handler to multiply a number by 200
+    // Prompt user for a number
+    const input = prompt('Enter a number to multiply by 200:');
+    const number = Number(input);
+
+    if (isNaN(number)) {
+      alert('Please enter a valid number');
+      return;
+    }
+
+    const result = number * 200;
+    alert(`Result: ${result}`);
+    console.log(`Multiplied ${number} by 200: ${result}`);
   }
 
   /**
