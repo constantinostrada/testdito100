@@ -6,6 +6,7 @@
 import { Navigation } from './modules/navigation.js';
 import { FormHandler } from './modules/forms.js';
 import { Utils } from './modules/utils.js';
+import { Counter } from './modules/counter.js';
 
 /**
  * Main Application Class
@@ -64,6 +65,9 @@ class App {
     
     // Initialize form handler
     this.formHandler = new FormHandler();
+
+    // Initialize counter
+    this.counter = new Counter('counter-container');
     
     // Initialize smooth scrolling
     this.initializeSmoothScrolling();
