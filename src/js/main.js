@@ -3,8 +3,16 @@
  * Modern ES6+ JavaScript with modules
  */
 
-import { Navigation } from './modules/navigation.js';
+import { Navigation     }
+
+  initializeCounter() {
+    console.log('Counter initialized with value:', this.counter.getValue());
+    // Example usage
+    console.log('Incremented value:', this.counter.increment());
+    console.log('Decremented value:', this.counter.decrement());
+  } from './modules/navigation.js';
 import { FormHandler } from './modules/forms.js';
+import Counter from './modules/counter.js';
 import { Utils } from './modules/utils.js';
 
 /**
@@ -34,6 +42,7 @@ class App {
       this.setupEventListeners();
       
       // Mark as initialized
+    this.initializeCounter();
       this.isInitialized = true;
       
       console.log('Application initialized successfully!');
@@ -64,6 +73,7 @@ class App {
     
     // Initialize form handler
     this.formHandler = new FormHandler();
+    this.counter = new Counter();
     
     // Initialize smooth scrolling
     this.initializeSmoothScrolling();
