@@ -28,6 +28,7 @@ class App {
       await this.waitForDOM();
       
       // Initialize modules
+    this.initializeDivideButton();
       this.initializeModules();
       
       // Set up event listeners
@@ -64,11 +65,13 @@ class App {
     
     // Initialize form handler
     this.formHandler = new FormHandler();
+    this.divideCounter = new DivideCounter(document.getElementById('counter-display'));
     
     // Initialize smooth scrolling
     this.initializeSmoothScrolling();
     
     // Initialize CTA button
+      this.initializeDivideButton();
     this.initializeCTAButton();
   }
 
@@ -207,4 +210,5 @@ app.init();
 window.testdito100 = app;
 
 // Export for potential use in other modules
+// Make sure to initialize and set up the DivideCounter as well.
 export default app;
