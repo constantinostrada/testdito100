@@ -68,8 +68,11 @@ class App {
     // Initialize smooth scrolling
     this.initializeSmoothScrolling();
     
-    // Initialize CTA button
+    // Initialize counter button
+    this.initializeCounterButton();
+    this.initializeCounterButton();
     this.initializeCTAButton();
+    this.initializeCounterButton();
   }
 
   /**
