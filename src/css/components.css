@@ -2,6 +2,212 @@
    Component-specific styles
    ========================================================================== */
 
+/* ==========================================================================
+   Registration Section
+   ========================================================================== */
+
+/* Alternate section background */
+.section--alt {
+  background-color: #f4f7fb;
+}
+
+/* ── Form extras ── */
+
+.form__required {
+  color: var(--danger-color);
+  margin-left: 2px;
+}
+
+.form__hint {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--secondary-color);
+  margin-top: var(--spacing-xs);
+}
+
+/* Valid state */
+.form__input--valid {
+  border-color: var(--success-color);
+  background-color: #f6fff8;
+}
+
+.form__input--valid:focus {
+  border-color: var(--success-color);
+  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.2);
+}
+
+/* Input wrapper (used for password + toggle button) */
+.form__input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form__input-wrapper .form__input {
+  padding-right: 2.75rem;
+}
+
+/* Password show/hide toggle */
+.form__toggle-password {
+  position: absolute;
+  right: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--secondary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: var(--border-radius);
+  transition: var(--transition-fast);
+  line-height: 1;
+}
+
+.form__toggle-password:hover,
+.form__toggle-password:focus {
+  color: var(--primary-color);
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.form__toggle-password--active {
+  color: var(--primary-color);
+}
+
+/* Full-width button */
+.btn--block {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+/* Disabled button visual */
+.btn--primary:disabled,
+.btn--primary[aria-disabled="true"] {
+  background-color: #a0c4f1;
+  border-color: #a0c4f1;
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+/* ── Registration form card ── */
+
+.registration__form {
+  background: var(--white);
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: var(--spacing-xl) var(--spacing-xl);
+  box-shadow: var(--box-shadow-lg);
+  max-width: 480px;
+  margin: var(--spacing-xl) auto 0;
+}
+
+/* ── Registered users list ── */
+
+.registration__list {
+  max-width: 480px;
+  margin: var(--spacing-xxl) auto 0;
+}
+
+.registration__list-title {
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--dark-color);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.registration__list-empty {
+  color: var(--secondary-color);
+  font-style: italic;
+  text-align: center;
+  padding: var(--spacing-lg) 0;
+}
+
+.registration__user-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.registration__user-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  background: var(--white);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-md);
+  box-shadow: var(--box-shadow);
+  transition: var(--transition-base);
+}
+
+.registration__user-item:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+.registration__user-avatar {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.registration__user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.registration__user-name {
+  font-weight: var(--font-weight-semibold);
+  color: var(--dark-color);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.registration__user-email {
+  font-size: 0.8125rem;
+  color: var(--secondary-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.registration__user-date {
+  font-size: 0.75rem;
+  color: #adb5bd;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 575px) {
+  .registration__form {
+    padding: var(--spacing-lg) var(--spacing-md);
+    border-radius: 0.5rem;
+  }
+}
+
 /* Form Error States */
 .form__input--error,
 .form__textarea--error {

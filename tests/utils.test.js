@@ -150,18 +150,8 @@ describe('Utils', () => {
   });
 
   describe('storage', () => {
-    beforeEach(() => {
-      localStorage.clear();
-      localStorage.getItem.mockClear();
-      localStorage.setItem.mockClear();
-      localStorage.removeItem.mockClear();
-    });
-
     test('should set and get from localStorage', () => {
       const testData = { test: 'data' };
-      
-      localStorage.setItem.mockReturnValue(undefined);
-      localStorage.getItem.mockReturnValue(JSON.stringify(testData));
 
       Utils.storage.set('testKey', testData);
       const result = Utils.storage.get('testKey');
@@ -172,8 +162,6 @@ describe('Utils', () => {
     });
 
     test('should return default value when key does not exist', () => {
-      localStorage.getItem.mockReturnValue(null);
-
       const result = Utils.storage.get('nonexistentKey', 'default');
 
       expect(result).toBe('default');
