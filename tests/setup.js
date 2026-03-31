@@ -9,8 +9,8 @@ Object.defineProperty(window, 'matchMedia', {
     matches: false,
     media: query,
     onchange: null,
-    addListener: jest.fn(), // deprecated
-    removeListener: jest.fn(), // deprecated
+    addListener: jest.fn(),
+    removeListener: jest.fn(),
     addEventListener: jest.fn(),
     removeEventListener: jest.fn(),
     dispatchEvent: jest.fn()
@@ -20,31 +20,30 @@ Object.defineProperty(window, 'matchMedia', {
 // Mock IntersectionObserver
 global.IntersectionObserver = class IntersectionObserver {
   constructor() {}
-  observe() {
-    return null;
-  }
-  disconnect() {
-    return null;
-  }
-  unobserve() {
-    return null;
-  }
+  observe() { return null; }
+  disconnect() { return null; }
+  unobserve() { return null; }
 };
 
-// Mock localStorage
-const localStorageMock = {
-  getItem: jest.fn(),
-  setItem: jest.fn(),
-  removeItem: jest.fn(),
-  clear: jest.fn()
-};
+// Spy on localStorage using the real jsdom implementation
+// so jest.fn() helpers (.mockReturnValue, .mockClear etc.) are available
+// while the real storage mechanics still work for tests that need them.
+beforeEach(() => {
+  jest.spyOn(Storage.prototype, 'getItem');
+  jest.spyOn(Storage.prototype, 'setItem');
+  jest.spyOn(Storage.prototype, 'removeItem');
+  jest.spyOn(Storage.prototype, 'clear');
+  localStorage.clear();
+});
 
-global.localStorage = localStorageMock;
+afterEach(() => {
+  jest.restoreAllMocks();
+  localStorage.clear();
+});
 
 // Mock scrollTo
 global.scrollTo = jest.fn();
 
-// Console warnings for deprecated APIs
 const originalError = console.error;
 beforeAll(() => {
   console.error = (...args) => {

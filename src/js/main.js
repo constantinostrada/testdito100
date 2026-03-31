@@ -5,6 +5,7 @@
 
 import { Navigation } from './modules/navigation.js';
 import { FormHandler } from './modules/forms.js';
+import { RegistrationHandler } from './modules/registration.js';
 import { Utils } from './modules/utils.js';
 
 /**
@@ -14,6 +15,7 @@ class App {
   constructor() {
     this.navigation = null;
     this.formHandler = null;
+    this.registrationHandler = null;
     this.isInitialized = false;
   }
 
@@ -61,9 +63,12 @@ class App {
   initializeModules() {
     // Initialize navigation
     this.navigation = new Navigation();
-    
+
     // Initialize form handler
     this.formHandler = new FormHandler();
+
+    // Initialize registration handler
+    this.registrationHandler = new RegistrationHandler();
     
     // Initialize smooth scrolling
     this.initializeSmoothScrolling();
