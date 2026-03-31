@@ -5,6 +5,7 @@
 
 import { Navigation } from './modules/navigation.js';
 import { FormHandler } from './modules/forms.js';
+import { Counter } from './modules/counter.js';
 import { Utils } from './modules/utils.js';
 
 /**
@@ -14,6 +15,7 @@ class App {
   constructor() {
     this.navigation = null;
     this.formHandler = null;
+    this.counter = null;
     this.isInitialized = false;
   }
 
@@ -64,6 +66,10 @@ class App {
     
     // Initialize form handler
     this.formHandler = new FormHandler();
+
+    // Initialize counter
+    this.counter = new Counter('counter');
+    this.initializeCounterReset();
     
     // Initialize smooth scrolling
     this.initializeSmoothScrolling();
@@ -115,6 +121,16 @@ class App {
         }
       });
     });
+  }
+
+  /**
+   * Wire up the counter reset button
+   */
+  initializeCounterReset() {
+    const resetBtn = document.querySelector('.counter__btn--reset');
+    if (resetBtn && this.counter) {
+      resetBtn.addEventListener('click', () => this.counter.reset());
+    }
   }
 
   /**

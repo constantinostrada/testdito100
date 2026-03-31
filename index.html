@@ -35,6 +35,9 @@
                         <a href="#home" class="nav__link nav__link--active">Home</a>
                     </li>
                     <li class="nav__item">
+                        <a href="#counter" class="nav__link">Counter</a>
+                    </li>
+                    <li class="nav__item">
                         <a href="#about" class="nav__link">About</a>
                     </li>
                     <li class="nav__item">
@@ -62,6 +65,34 @@
             </div>
         </section>
         
+        <section class="section" id="counter">
+            <div class="container">
+                <h2 class="section__title">Counter</h2>
+                <div class="counter" id="counter" role="region" aria-label="Simple counter">
+                    <div class="counter__controls">
+                        <button
+                            class="btn counter__btn counter__btn--decrement"
+                            aria-label="Decrement counter"
+                        >&#8722;</button>
+                        <span
+                            class="counter__value counter__value--zero"
+                            role="status"
+                            aria-live="polite"
+                            aria-label="Counter value: 0"
+                        >0</span>
+                        <button
+                            class="btn counter__btn counter__btn--increment"
+                            aria-label="Increment counter"
+                        >&#43;</button>
+                    </div>
+                    <button
+                        class="btn btn--secondary counter__btn--reset"
+                        aria-label="Reset counter to zero"
+                    >Reset</button>
+                </div>
+            </div>
+        </section>
+
         <section class="section" id="about">
             <div class="container">
                 <h2 class="section__title">About</h2>

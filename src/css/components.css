@@ -2,6 +2,99 @@
    Component-specific styles
    ========================================================================== */
 
+/* ==========================================================================
+   Counter Component
+   ========================================================================== */
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.counter__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.counter__btn {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  border-radius: 50%;
+  color: var(--white);
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-base);
+}
+
+.counter__btn:hover,
+.counter__btn:focus {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  text-decoration: none;
+  transform: scale(1.1);
+}
+
+.counter__btn:active {
+  transform: scale(0.95);
+}
+
+.counter__value {
+  font-size: 3.5rem;
+  font-weight: var(--font-weight-bold);
+  min-width: 6rem;
+  text-align: center;
+  transition: var(--transition-base);
+  line-height: 1;
+}
+
+.counter__value--positive {
+  color: var(--success-color);
+}
+
+.counter__value--negative {
+  color: var(--danger-color);
+}
+
+.counter__value--zero {
+  color: var(--dark-color);
+}
+
+.btn--secondary {
+  color: var(--white);
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus {
+  color: var(--white);
+  background-color: #545b62;
+  border-color: #4e555b;
+  text-decoration: none;
+}
+
+.counter__btn--reset {
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .counter__btn:hover,
+  .counter__btn:focus,
+  .counter__btn:active {
+    transform: none;
+  }
+}
+
 /* Form Error States */
 .form__input--error,
 .form__textarea--error {
