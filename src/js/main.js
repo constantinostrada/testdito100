@@ -6,6 +6,12 @@
 import { Navigation } from './modules/navigation.js';
 import { FormHandler } from './modules/forms.js';
 import { Utils } from './modules/utils.js';
+import { Counter } from './modules/counter.js';  
+
+// Initialize application when the script loads
+const app = new App();
+app.init();
+new Counter(); // Add this line to create a counter instance
 
 /**
  * Main Application Class
